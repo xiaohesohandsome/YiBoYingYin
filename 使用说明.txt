@@ -1,0 +1,139 @@
+================================================================================
+                          奕播影音 YiBoyingyin v1.0
+                            使用说明 / README
+================================================================================
+
+奕播影音是一款基于 Qt6 + FFmpeg + Whisper.cpp 的视频字幕生成与翻译工具。
+支持自动语音识别（ASR）、字幕翻译、字幕嵌入视频等功能。
+
+
+【系统要求】
+  - Windows 10/11 64位
+  - 无需安装 Qt 或 Visual Studio（已打包所有运行时）
+
+
+【快速开始】
+
+1. 解压 YiBoyingyin_v1.0_portable.zip 到任意目录
+2. 双击 YiBoyingyin.exe 运行
+
+
+【配置步骤】
+
+
+一、Whisper 模型（语音转文字，必须配置）
+
+Whisper 模型用于将视频中的语音识别为文字，没有它无法生成字幕。
+
+下载地址（选其一）：
+
+  官方（需科学上网）：
+    https://huggingface.co/ggerganov/whisper.cpp
+
+  百度网盘（包含模型及翻译模型）：
+    链接: https://pan.baidu.com/s/1x5YPlb8xNZvIS-Rhgx1BbA?pwd=tq22
+    提取码: tq22
+
+推荐模型（体积越大效果越好，速度越慢）：
+
+  模型名称              大小       显存需求    适用场景
+  ─────────────────────────────────────────────────
+  ggml-tiny.bin         ~78 MB     ~150 MB    快速测试
+  ggml-base.bin        ~148 MB     ~300 MB    一般使用
+  ggml-small.bin       ~488 MB     ~1.0 GB    推荐（平衡）
+  ggml-medium.bin      ~1.5 GB     ~3.0 GB    高质量
+  ggml-large-v3.bin    ~3.1 GB     ~6.5 GB    最高质量
+
+配置方法：
+  软件启动后 → 右下角「字幕及翻译」→「字幕及翻译设置」→「模型文件」
+  → 浏览并选择下载的 .bin 文件
+
+
+二、翻译服务（字幕翻译，可选）
+
+软件支持三种翻译方式：
+
+1. 百度翻译 API（推荐，个人免费额度充足）
+   a) 访问 https://fanyi-api.baidu.com 注册百度翻译开放平台
+   b) 进入「管理控制台」→「开发者信息」
+   c) 复制 APP ID 和密钥
+   d) 软件中：设置 → 翻译服务 → 选择「百度翻译」→ 填入 APP ID 和密钥
+
+2. 腾讯云翻译 API
+   a) 访问 https://cloud.tencent.com 注册腾讯云
+   b) 在「访问管理」获取 SecretId 和 SecretKey
+   c) 软件中：设置 → 翻译服务 → 选择「腾讯翻译」→ 填入 ID 和 Key
+
+3. 本地离线翻译（无需网络，但效果不如在线 API）
+   前置条件：
+     a) 安装 Python 3.10 ~ 3.12
+     b) 命令行安装依赖：pip install ctranslate2 sentencepiece
+     c) 从上面的百度网盘下载翻译模型（en-zh-ct2-fp32 目录）
+     d) 将模型目录放到 <软件目录>/models/translation/en-zh/
+
+       期望目录结构：
+         YiBoyingyin/
+         ├── YiBoyingyin.exe
+         ├── local_translate.py      ← 翻译脚本
+         └── models/
+             └── translation/
+                 └── en-zh/
+                     ├── model.bin    ← CTranslate2 模型
+                     ├── source.spm   ← 源语言分词
+                     └── target.spm   ← 目标语言分词
+
+   软件中：设置 → 翻译服务 → 选择「本地离线翻译」→ 选择模型目录
+
+
+【使用流程简述】
+
+  1. 打开视频文件（支持常见视频格式）
+  2. 在右下角「字幕及翻译」面板配置模型和翻译服务
+  3. 点击「生成字幕」→ 等待语音识别完成
+  4. 如需翻译 → 点击「翻译字幕」
+  5. 可将字幕嵌入视频或导出 SRT/VTT 文件
+
+
+【目录结构说明】
+
+  解压后的目录结构：
+
+    YiBoyingyin/
+    ├── YiBoyingyin.exe         主程序
+    ├── *.dll                   运行时库（Qt, FFmpeg, SDL2, MSVC）
+    ├── local_translate.py      本地翻译脚本
+    ├── platforms/              Qt 平台插件
+    ├── imageformats/           图片格式支持
+    ├── tls/                    SSL/TLS 支持
+    ├── styles/                 UI 样式
+    ├── translations/           Qt 界面多语言
+    └── models/                 （需自行创建）模型目录
+        └── translation/
+            └── en-zh/          本地翻译模型
+
+
+【常见问题】
+
+Q: 双击 exe 无反应或报错？
+A: 请确保解压后所有 DLL 文件与 exe 在同一目录，不要只拖出 exe。
+
+Q: 生成字幕时提示"模型文件不存在"？
+A: 请在设置中浏览并选择下载的 Whisper 模型文件 (.bin)。
+
+Q: 本地翻译提示"未找到 Python 解释器"？
+A: 确保 Python 已安装且在 PATH 中，或安装 ctranslate2 和 sentencepiece。
+
+Q: 在线翻译提示错误？
+A: 检查 API Key 是否正确填写，部分服务需要实名认证或开通翻译服务。
+
+
+【注意事项】
+
+  - 本软件包不含 Whisper 模型和翻译模型，需自行下载（模型体积过大）
+  - 百度网盘分享的模型文件可直接使用，无需额外转换
+  - 使用 GPU 加速需显卡支持 CUDA，并在设置中开启 GPU 选项
+
+
+================================================================================
+                         制作: YiBoyingyin Project
+================================================================================

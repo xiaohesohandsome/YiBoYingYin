@@ -1,0 +1,61 @@
+# ===================== 构建产物 =====================
+build/
+deploy/
+*.o
+*.obj
+*.moc
+*.rcc
+*.qm
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+Makefile
+*.make
+
+# ===================== Qt Creator / IDE =====================
+.qtcreator/
+.qt/
+.qtc_clangd/
+*.autosave
+*.user
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+
+# ===================== CMake 生成文件 =====================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+Makefile
+qtcsettings.cmake
+
+# ===================== 第三方二进制文件 =====================
+# ffmpeg DLLs (需用户自行下载配置)
+ffmpeg/
+# SDL2 DLLs (需用户自行下载配置)
+SDL/
+
+# ===================== Whisper 模型文件（体积过大） =====================
+whisper/models/*.bin
+
+# ===================== 打包产物 =====================
+*.zip
+*.7z
+*.rar
+
+# ===================== 系统文件 =====================
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+*~
+
+# ===================== 日志文件 =====================
+*.log
+
+# ===================== Python =====================
+__pycache__/
+*.pyc
+*.pyo
